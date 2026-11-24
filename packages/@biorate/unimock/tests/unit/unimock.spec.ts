@@ -1267,3 +1267,59 @@ describe('replay reconstruction — constructor-internal pass-through (1.10.1)',
     }
   });
 });
+
+describe('prototype-less objects (Object.create(null))', () => {
+  it('serialize/deserialize round-trips a prototype-less object via the plain-object branch', () => {
+    const input = Object.create(null) as Record<string, unknown>;
+    input.foo = 'bar';
+    input.n = 1;
+
+    const entry = serialize(input);
+    expect(entry.t).toBe('object');
+    expect(entry.v).toEqual([
+      { k: 'foo', v: { t: 'string', v: 'bar' } },
+      { k: 'n', v: { t: 'number', v: 1 } },
+    ]);
+
+    // Deserialized value is a plain object (null prototype is not reconstructed —
+    // recorded args are not used for call keys or callback replay).
+    const restored = deserialize(entry) as Record<string, unknown>;
+    expect(restored).toEqual({ foo: 'bar', n: 1 });
+  });
+
+  it('serializes an object with an own non-function constructor property as plain data', () => {
+    const input: Record<string, unknown> = { constructor: 'not-a-function', x: 2 };
+    const entry = serialize(input);
+    expect(entry.t).toBe('object');
+    expect(deserialize(entry)).toEqual({ constructor: 'not-a-function', x: 2 });
+  });
+
+  it('records a mocked call with a nested prototype-less argument without TypeError', () => {
+    const prevMode = SnapshotStore.mode;
+    SnapshotStore.setMode('record');
+
+    try {
+      class ProtolessService {
+        public configure(options: Record<string, unknown>): number {
+          return Object.keys(options).length;
+        }
+      }
+
+      @Mockable({ importMeta: import.meta })
+      class MockedProtoless extends ProtolessService {}
+
+      // pg EventEmitter._events shape: prototype-less carrier inside options.
+      const events = Object.create(null) as Record<string, unknown>;
+      events.listener = () => {};
+      const service = new MockedProtoless();
+
+      expect(service.configure({ enriched: true, events })).toBe(2);
+
+      const store = getSnapshotStore('MockedProtoless', undefined, import.meta);
+      expect(Object.keys((store as any).data.calls).length).toBeGreaterThan(0);
+    } finally {
+      SnapshotStore.setMode(prevMode);
+      flushAllSnapshots();
+    }
+  });
+});

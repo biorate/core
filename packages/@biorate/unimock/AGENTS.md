@@ -209,6 +209,9 @@ new MockHandler(target, refId, store) → Proxy
 - `'instance'` → `{ c: className, p: [{k, v}] }` — инстанс **зарегистрированного** класса
   (opt-in при записи: незарегистрированные классы идут в legacy `'object'`); восстанавливается
   через `Object.create(Ctor.prototype)` + поля, без вызова конструктора — `instanceof` в replay работает.
+- Prototype-less объекты (`Object.create(null)`, `constructor` отсутствует или не функция)
+  сериализуются через plain-object ветку без throw (guard `typeof value.constructor === 'function'`
+  перед чтением `.name`); десериализуются как обычные plain-объекты.
 - `'array'` → `[{t, v}, ...]`
 - `'object'` → `[{k: string, v: {t, v}}, ...]`
 - `'ref'` → `{t:'ref', v: refId}` — ссылка на MockHandler

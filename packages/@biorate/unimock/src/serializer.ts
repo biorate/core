@@ -223,6 +223,9 @@ export function serialize(
   if (
     typeof value === 'object' &&
     value !== null &&
+    // Prototype-less objects (Object.create(null)) have no constructor — they must
+    // fall through to the plain-object branch instead of throwing on `.name`.
+    typeof value.constructor === 'function' &&
     getClass(value.constructor.name) &&
     value.constructor.name !== 'Object'
   ) {
