@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.17.1](https://github.com/biorate/core/compare/%40biorate%2Funimock%401.17.0...%40biorate%2Funimock%401.17.1) (2026-11-24)
+
+### Bug Fixes
+
+- **unimock:** cleanup ([dceae1c](https://github.com/biorate/core/commit/dceae1c257bea7728f8c61fbbd8db8b68983b0f9))
+- **unimock:** guard serializer class-registry check against prototype-less objects ([92bfe29](https://github.com/biorate/core/commit/92bfe298c631a43f32ab2cfdddd59bba5c084a60))
+
 # [1.17.0](https://github.com/biorate/core/compare/%40biorate%2Funimock%401.15.10...%40biorate%2Funimock%401.17.0) (2026-11-19)
 
 ### Features
