@@ -17,12 +17,7 @@ import { PROP_CONSTRUCTOR } from './constants';
 
 /** @description Replay result shape of a known static method (see {@link STATIC_REPLAY_SHAPE}). */
 export type StaticReplayShape =
-  | 'chain'
-  | 'single'
-  | 'array'
-  | 'pairInstance'
-  | 'pairCount'
-  | 'wrapper';
+  'chain' | 'single' | 'array' | 'pairInstance' | 'pairCount' | 'wrapper';
 
 /**
  * @description Replay result-shape classification for known Sequelize-style statics.
@@ -69,8 +64,8 @@ export function wrapStaticMethod(
     name,
     original,
     store,
-    recordResult: (st, callKey, result, sa) =>
-      recordStaticResult(name, st, callKey, result, sa),
+    recordResult: (st, callKey, result, sa, isAsync) =>
+      recordStaticResult(name, st, callKey, result, sa, isAsync),
     replayOverride: (_thisArg, callKey, methodName, args) =>
       replayStaticCall(klass, callKey, methodName, args, store),
   }).wrap();
@@ -103,6 +98,12 @@ function replayStaticCall(
   if (STATIC_REPLAY_SHAPE[name] === 'chain') {
     if (promises.length > 0) return Promise.all(promises).then(() => klass);
     return klass;
+  }
+
+  if (entry.error) {
+    const error = deserialize(entry.error);
+    if (entry.async) return Promise.reject(error);
+    throw error;
   }
 
   const data = deserialize(entry.result);
@@ -156,7 +157,7 @@ function replayStaticCall(
   }
 
   if (promises.length > 0) return Promise.all(promises).then(() => rebuilt);
-  return rebuilt;
+  return entry.async ? Promise.resolve(rebuilt) : rebuilt;
 }
 
 /**
@@ -530,6 +531,7 @@ export function recordStaticResult(
   callKey: string,
   result: unknown,
   serializedArgs: SerializedValue[],
+  isAsync?: boolean,
 ): unknown {
   const refs = assignStaticRefs(name, result);
   const data = toPlain(result);
@@ -539,6 +541,8 @@ export function recordStaticResult(
     error: undefined,
     // v2 format: explicit field on every static call entry (null when no instance markup).
     refs: refs ?? null,
+    // Additive: marks the original as async so replay returns a promise (absent = sync).
+    ...(isAsync ? { async: true } : {}),
   };
   store.record(callKey, call);
   return result;

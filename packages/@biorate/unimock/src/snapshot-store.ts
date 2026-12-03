@@ -291,12 +291,14 @@ export class SnapshotStore implements SnapshotStoreEntry {
   private static assembleCall(
     init: { args: SerializedValue[]; result: SerializedValue; error?: SerializedValue },
     refs?: unknown,
+    isAsync?: boolean,
   ): SnapshotCall {
     return {
       args: init.args,
       result: init.result,
       ...(init.error !== undefined ? { error: init.error } : {}),
       ...(refs !== undefined ? { refs } : {}),
+      ...(isAsync !== undefined ? { async: isAsync } : {}),
     };
   }
 
@@ -310,6 +312,7 @@ export class SnapshotStore implements SnapshotStoreEntry {
         error: call.error ? this.depoolValue(call.error) : undefined,
       },
       call.refs,
+      call.async,
     );
   }
 
@@ -339,6 +342,7 @@ export class SnapshotStore implements SnapshotStoreEntry {
         error: call.error ? this.depoolValue(call.error) : undefined,
       },
       call.refs,
+      call.async,
     );
   }
 
@@ -394,6 +398,7 @@ export class SnapshotStore implements SnapshotStoreEntry {
         error: call.error ? this.poolValue(call.error) : undefined,
       },
       call.refs ?? null,
+      call.async,
     );
     this.data.calls[callKey] = pooled;
     this.pushSeq(callKey, pooled);

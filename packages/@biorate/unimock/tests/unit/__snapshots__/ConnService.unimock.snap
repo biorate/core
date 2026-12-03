@@ -1,0 +1,3 @@
+{"_jsonl":2,"className":"ConnService"}
+{"_t":"c","key":"conn:","call":{"args":[],"result":{"t":"ref","v":"ref_Object_1"},"refs":null}}
+{"_t":"c","key":"call:ref_Object_1:query:","call":{"args":[],"result":{"t":"object","v":[{"k":"rows","v":{"t":"array","v":[{"t":"number","v":1}]}}]},"refs":null,"async":true}}

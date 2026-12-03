@@ -104,7 +104,11 @@ export class MockHandler {
       try {
         entry = this.store.nextReplayEntry(callKey);
         if (!entry) throw new UnimockReplayMissError(callKey, name, args);
-        if (entry.error) throw deserialize(entry.error);
+        if (entry.error) {
+          const error = deserialize(entry.error);
+          if (entry.async) return Promise.reject(error);
+          throw error;
+        }
       } catch (e) {
         if (e instanceof UnimockReplayMissError && fallbackOnMissEnabled()) {
           const fb = getReplayFallback(refClassName(this.__unimock_ref__));
@@ -114,14 +118,17 @@ export class MockHandler {
         }
         throw e;
       }
-      if (entry.result.t === T_REF)
-        return new MockHandler(
+      if (entry.result.t === T_REF) {
+        const handler = new MockHandler(
           null,
           entry.result.v,
           this.store,
           this.__unimock_depth__ + 1,
         );
-      return deserialize(entry.result);
+        return entry.async ? Promise.resolve(handler) : handler;
+      }
+      const result = deserialize(entry.result);
+      return entry.async ? Promise.resolve(result) : result;
     };
   }
 
@@ -161,10 +168,14 @@ export class MockHandler {
                 this.store,
                 this.__unimock_depth__,
               );
-              this.store.record(callKey, { args: recArgs, result: serialized });
+              this.store.record(callKey, {
+                args: recArgs,
+                result: serialized,
+                async: true,
+              });
               return wrapped;
             },
-            (error: Error) => recordError(this.store, callKey, recArgs, error),
+            (error: Error) => recordError(this.store, callKey, recArgs, error, true),
           );
         }
 

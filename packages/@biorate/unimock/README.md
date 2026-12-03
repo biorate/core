@@ -680,7 +680,7 @@ typeof noop.callback; // 'function'
 ## Known limitations
 
 1. **`@init()` from `@biorate/lifecycled`** still runs in replay mode because the decorator stores the original descriptor in constructor metadata, not on the instance. Workaround: override `initialize` in the test subclass as a no-op, or check `SnapshotStore.mode` inside `initialize()`.
-2. **MockHandler returns synchronously in replay mode.** In record mode, `query()` returns a Promise. In replay mode, it returns the deserialised value directly (await on a non-Promise works, but behaviour is not identical).
+2. **Replay returns a Promise only for entries recorded with the `async` flag.** Since `async-replay-returns`, calls whose original returned a promise are recorded with an additive `async: true` field on the snapshot entry; their replay returns `Promise.resolve(result)` (recorded errors surface as `Promise.reject`), so `.then` / `await` call sites behave identically in record and replay. Legacy snapshot entries without the flag keep the previous synchronous replay behaviour — re-record a snapshot to gain async fidelity. (`await` on a non-Promise works, but behaviour is not identical.)
 3. **Private `#` fields** are not wrapped — `wrapPrototype` and `MockHandler` filter keys starting with `#`.
 4. **Nested model objects stay plain in replay.** Reconstruction rebuilds only the top-level shape elements of a static result (single / array / pair / wrapper). Nested include/association objects inside a row remain plain deserialized objects.
 5. **Unrecorded instance methods throw in replay.** An instance method that was never invoked on an instance during the record phase throws `UnimockReplayMissError` when called in replay.

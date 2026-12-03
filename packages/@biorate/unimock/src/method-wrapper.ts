@@ -34,6 +34,7 @@ export interface MethodWrapperConfig {
     callKey: string,
     result: unknown,
     sa: SerializedValue[],
+    isAsync?: boolean,
   ) => unknown;
   replayOverride?: (
     thisArg: unknown,
@@ -109,7 +110,7 @@ export class MethodWrapper {
           return result.then(
             (resolved: unknown) => {
               const sa = serializeArgs(recordedArgs, callbackRecords, store.symbols);
-              return recordResult(store, callKey, resolved, sa);
+              return recordResult(store, callKey, resolved, sa, true);
             },
             (error: Error) =>
               recordError(
@@ -117,6 +118,7 @@ export class MethodWrapper {
                 callKey,
                 serializeArgs(recordedArgs, callbackRecords, store.symbols),
                 error,
+                true,
               ),
           );
         }
@@ -185,19 +187,23 @@ export function replayCall(
 ): unknown {
   const entry = store.nextReplayEntry(callKey);
   if (!entry) throw new UnimockReplayMissError(callKey, name, args);
-  if (entry.error) throw deserialize(entry.error);
+  if (entry.error) {
+    const error = deserialize(entry.error);
+    if (entry.async) return Promise.reject(error);
+    throw error;
+  }
 
   const promises = replayCallbacks(entry.args, args);
 
   if (entry.result.t === T_REF) {
     const handler = new MockHandler(null, entry.result.v, store);
     if (promises.length > 0) return Promise.all(promises).then(() => handler);
-    return handler;
+    return entry.async ? Promise.resolve(handler) : handler;
   }
 
   const result = deserialize(entry.result);
   if (promises.length > 0) return Promise.all(promises).then(() => result);
-  return result;
+  return entry.async ? Promise.resolve(result) : result;
 }
 
 /**
@@ -307,6 +313,7 @@ export function wrapResult(
   callKey: string,
   result: unknown,
   serializedArgs: SerializedValue[],
+  isAsync?: boolean,
   depth = 0,
 ): unknown {
   const existingRef = getUnimockRef(result);
@@ -314,6 +321,7 @@ export function wrapResult(
     store.record(callKey, {
       args: serializedArgs,
       result: { t: T_REF, v: existingRef },
+      ...(isAsync ? { async: true } : {}),
     });
     return result;
   }
@@ -321,6 +329,7 @@ export function wrapResult(
     store.record(callKey, {
       args: serializedArgs,
       result: serialize(result, undefined, store.symbols),
+      ...(isAsync ? { async: true } : {}),
     });
     return result;
   }
@@ -330,12 +339,14 @@ export function wrapResult(
     store.record(callKey, {
       args: serializedArgs,
       result: { t: T_REF, v: refId },
+      ...(isAsync ? { async: true } : {}),
     });
     return wrapped;
   }
   store.record(callKey, {
     args: serializedArgs,
     result: serialize(result, undefined, store.symbols),
+    ...(isAsync ? { async: true } : {}),
   });
   return result;
 }

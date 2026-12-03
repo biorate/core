@@ -185,6 +185,14 @@ export interface SnapshotCall {
    *   reconstruction path still applies.
    */
   refs?: unknown;
+  /**
+   * @description Marks a call whose original returned a promise at record time. Replay
+   *   wraps such results in a promise (`Promise.resolve` / `Promise.reject` for recorded
+   *   errors) so async call sites (`.then` / `await`) behave identically in both modes.
+   *   Absent on entries recorded before the field existed — those keep the legacy
+   *   synchronous replay behavior.
+   */
+  async?: boolean;
 }
 
 /** @description On-disk snapshot file format. */

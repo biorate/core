@@ -249,7 +249,7 @@ new MockHandler(target, refId, store) → Proxy
    - **Workaround**: переопределить `initialize` в тестовом подклассе как no-op.
    - **Потенциальный фикс**: добавить проверку `SnapshotStore.mode` внутри `initialize()` наследника, или изменить механизм `@init()`.
 
-2. **MockHandler не возвращает Promise в replay-режиме**. В record-режиме `query()` возвращает Promise (original асинхронный). В replay — синхронно MockHandler или deserialized data. `await` на non-Promise работает, но поведение неидентичное.
+2. **Replay не возвращает Promise для записей без `async`-флага** (историческое ограничение, смягчено). В record-режиме async-метод возвращает Promise. С версии с изменением `async-replay-returns` такие вызовы записываются с флагом `async: true` и в replay возвращают `Promise.resolve(result)` (ошибки — `Promise.reject`), так что `.then`/`await` работают одинаково в обоих режимах. Записи старых снапшотов без флага продолжают реплеиться синхронно — перезапишите снапшот, чтобы получить async-fidelity. `await` на non-Promise работает, но поведение неидентичное.
 
 3. **Сериализация функций** — функции сериализуются как строка `<function>`. При deserialization возвращается строка. Callback-аргументы обрабатываются через механизм `'callback'` записи.
 
@@ -311,7 +311,7 @@ curl http://localhost:8123/ping  # → Ok.
 - Формат файла: **streaming JSONL** (gzip по флагу). Три типа строк:
   - `_t:'s'` — строковый пул (`ref→val`); threshold >500 символов.
   - `_t:'v'` — пул значений (массивы/объекты).
-  - `_t:'c'` — запись вызова: `{ key, call: { args, result, error?, refs? } }`.
+  - `_t:'c'` — запись вызова: `{ key, call: { args, result, error?, refs?, async? } }` (`async: true` — оригинал вернул промис; replay вернёт Promise).
 - **v2-формат** (текущий, `_jsonl: 2`): поле `refs` **обязательно** на каждой `_t:'c'`-строке
   (explicit `null` когда нет модели). Reader отличает v1/v2 по заголовку; v1 без `refs` →
   legacy rebuild path, v2 с `refs: null` → `asIs` (raw/plain без реконструкции).

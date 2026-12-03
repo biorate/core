@@ -81,7 +81,8 @@ export function getReplayStaticEntry(
 ): SnapshotCall {
   const entry = store.nextStaticReplayEntry(callKey);
   if (!entry) throw new UnimockReplayMissError(callKey, name, args);
-  if (entry.error) throw deserialize(entry.error) as Error;
+  // Recorded errors are surfaced by the caller (replayStaticCall), which honors the
+  // `async` flag: async originals reject, sync originals keep the legacy sync throw.
   return entry;
 }
 
@@ -90,11 +91,13 @@ export function recordError(
   callKey: string,
   serializedArgs: SerializedValue[],
   error: unknown,
+  isAsync?: boolean,
 ): never {
   store.record(callKey, {
     args: serializedArgs,
     result: { t: T_UNDEFINED },
     error: serialize(error, undefined, store.symbols),
+    ...(isAsync ? { async: true } : {}),
   });
   throw error;
 }

@@ -148,9 +148,12 @@ describe('@Mockable() comprehensive coverage', () => {
     expect(MockedComp.count()).toBe(42);
     expect(MockedComp.sync()).toBe('synced');
 
-    // --- Throws (replayed from snapshot — sync throw in replay) ---
+    // --- Throws (replayed from snapshot) ---
+    // Sync original → sync throw in replay (unchanged).
     expect(() => instance.throwSync()).toThrow('sync-error');
-    expect(() => instance.throwAsync()).toThrow('async-error');
+    // Async original → the recorded error surfaces as a rejected promise, matching
+    // record-time semantics (async-replay-returns).
+    await expect(instance.throwAsync()).rejects.toThrow('async-error');
   });
 
   it('does not call originals in replay mode', () => {
