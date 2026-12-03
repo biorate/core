@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.18.0](https://github.com/biorate/core/compare/%40biorate%2Funimock%401.17.1...%40biorate%2Funimock%401.18.0) (2026-12-03)
+
+### Features
+
+- **unimock:** async-safe replay returns via additive SnapshotCall.async flag ([84a67e6](https://github.com/biorate/core/commit/84a67e65c028f4558e635208afd13e2a791fc1a9))
+
 ## [1.17.1](https://github.com/biorate/core/compare/%40biorate%2Funimock%401.17.0...%40biorate%2Funimock%401.17.1) (2026-11-24)
 
 ### Bug Fixes
