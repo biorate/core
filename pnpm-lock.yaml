@@ -1043,7 +1043,7 @@ importers:
         specifier: ^3.1.6
         version: link:../inversion
       '@biorate/kafkajs':
-        specifier: ^2.2.6
+        specifier: ^2.2.7
         version: link:../kafkajs
       '@biorate/minio':
         specifier: ^2.1.6
@@ -1055,7 +1055,7 @@ importers:
         specifier: ^2.2.3
         version: link:../proxy
       '@biorate/schema-registry':
-        specifier: ^3.1.17
+        specifier: ^3.1.18
         version: link:../schema-registry
       '@biorate/sequelize':
         specifier: ^2.3.4
@@ -1560,7 +1560,7 @@ importers:
   packages/@biorate/schema-registry:
     dependencies:
       '@biorate/axios-prometheus':
-        specifier: ^2.5.2
+        specifier: ^2.5.3
         version: link:../axios-prometheus
       '@biorate/config':
         specifier: ^3.2.6
@@ -1669,16 +1669,16 @@ importers:
         specifier: ^2.2.3
         version: link:../proxy
       '@biorate/proxy-prometheus':
-        specifier: ^2.1.11
+        specifier: ^2.1.12
         version: link:../proxy-prometheus
       '@biorate/rdkafka':
-        specifier: ^2.3.6
+        specifier: ^2.3.7
         version: link:../rdkafka
       '@biorate/redis':
         specifier: ^2.1.6
         version: link:../redis
       '@biorate/schema-registry':
-        specifier: ^3.1.17
+        specifier: ^3.1.18
         version: link:../schema-registry
       '@biorate/tools':
         specifier: 3.1.4

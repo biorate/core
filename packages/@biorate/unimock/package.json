@@ -1,6 +1,6 @@
 {
   "name": "@biorate/unimock",
-  "version": "1.18.1",
+  "version": "1.18.2",
   "description": "Snapshot-based proxy mocking for connectors and services",
   "main": "./dist/cjs/index.js",
   "module": "./dist/esm/index.js",
@@ -76,10 +76,10 @@
     "@biorate/pg": "^2.1.6",
     "@biorate/prometheus": "^3.1.6",
     "@biorate/proxy": "^2.2.3",
-    "@biorate/proxy-prometheus": "^2.1.11",
-    "@biorate/rdkafka": "^2.3.6",
+    "@biorate/proxy-prometheus": "^2.1.12",
+    "@biorate/rdkafka": "^2.3.7",
     "@biorate/redis": "^2.1.6",
-    "@biorate/schema-registry": "^3.1.17",
+    "@biorate/schema-registry": "^3.1.18",
     "@biorate/tools": "3.1.4",
     "@confluentinc/kafka-javascript": "latest"
   },

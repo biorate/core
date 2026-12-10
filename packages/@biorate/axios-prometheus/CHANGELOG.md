@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.5.3](https://github.com/biorate/core/compare/%40biorate%2Faxios-prometheus%402.5.2...%40biorate%2Faxios-prometheus%402.5.3) (2026-12-10)
+
+### Bug Fixes
+
+- **types:** explicit prom-client generic type args; repair stale snapshots, prettier and flaky color test ([fe52eba](https://github.com/biorate/core/commit/fe52ebaedff4e42a22a3e737ad803cd5ca6cefc1))
+
 ## [2.5.2](https://github.com/biorate/core/compare/%40biorate%2Faxios-prometheus%402.5.1...%40biorate%2Faxios-prometheus%402.5.2) (2026-12-10)
 
 **Note:** Version bump only for package @biorate/axios-prometheus
