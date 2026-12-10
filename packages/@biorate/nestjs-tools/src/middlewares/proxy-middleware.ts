@@ -29,13 +29,13 @@ export class ProxyPrometheusMiddleware {
     help: 'Http proxy server requests count',
     labelNames: ['method', 'uri', 'status'],
   })
-  private counter: Counter;
+  private counter: Counter<string>;
 
   private handler: RequestHandler;
 
   private time = new WeakMap<Request, { time: () => number }>();
 
-  private static histogram: Histogram;
+  private static histogram: Histogram<string>;
 
   public static create(options?: Options) {
     return new this(options).handler;

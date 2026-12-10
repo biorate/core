@@ -23,7 +23,7 @@ export class ResponseTimeMiddleware implements NestMiddleware {
 
   private readonly digits: number;
 
-  private static histogram: Histogram;
+  private static histogram: Histogram<string>;
 
   public constructor() {
     this.suffix = this.config.get<boolean>(

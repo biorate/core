@@ -45,7 +45,7 @@ export class RDKafkaConsumerStreamConnection
     help: 'Kafka consumer count',
     labelNames: ['topic', 'status', 'group', 'partition'],
   })
-  protected counter: Counter;
+  protected counter: Counter<string>;
 
   @histogram({
     name: 'kafka_consumer_seconds',
@@ -53,7 +53,7 @@ export class RDKafkaConsumerStreamConnection
     labelNames: ['topic', 'status', 'group', 'partition'],
     buckets: [5, 10, 20, 50, 100, 300, 500, 1000, 2000, 3000, 5000, 10000],
   })
-  protected histogram: Histogram;
+  protected histogram: Histogram<string>;
 
   protected assignment: { topic: string; partition: number }[] = [];
 

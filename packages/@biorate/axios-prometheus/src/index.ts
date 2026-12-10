@@ -127,7 +127,7 @@ export abstract class AxiosPrometheus extends Axios {
     }
   }
 
-  static #histogram: Histogram;
+  static #histogram: Histogram<string>;
 
   protected get histogram() {
     if (!AxiosPrometheus.#histogram)
@@ -153,7 +153,7 @@ export abstract class AxiosPrometheus extends Axios {
     help: 'Http client requests count',
     labelNames: ['method', 'uri', 'status'],
   })
-  protected counter: Counter;
+  protected counter: Counter<string>;
 
   public abstract baseURL: string;
 

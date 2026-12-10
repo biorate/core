@@ -23,14 +23,14 @@ export class RDKafkaHighLevelProducerConnection
     help: 'Kafka producer seconds count',
     labelNames: ['topic', 'status'],
   })
-  protected counter: Counter;
+  protected counter: Counter<string>;
   @histogram({
     name: 'kafka_producer_seconds',
     help: 'Kafka producer seconds bucket',
     labelNames: ['topic', 'status'],
     buckets: [5, 10, 20, 50, 100, 300, 500, 1000, 2000, 3000, 5000, 10000],
   })
-  protected histogram: Histogram;
+  protected histogram: Histogram<string>;
 
   public producePromise(
     topic: string,

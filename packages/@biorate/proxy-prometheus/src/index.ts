@@ -25,7 +25,7 @@ export class ProxyConnector extends BaseProxyConnector {
     help: 'ProxyConnector write bytes',
     labelNames: ['connection', 'host'],
   })
-  protected write: Gauge;
+  protected write: Gauge<string>;
   /**
    * @description read bytes metric
    */
@@ -34,7 +34,7 @@ export class ProxyConnector extends BaseProxyConnector {
     help: 'ProxyConnector read bytes',
     labelNames: ['connection', 'host'],
   })
-  protected read: Gauge;
+  protected read: Gauge<string>;
   /**
    * @description activity status metric
    */
@@ -43,7 +43,7 @@ export class ProxyConnector extends BaseProxyConnector {
     help: 'ProxyConnector activity status',
     labelNames: ['connection', 'host'],
   })
-  protected active: Gauge;
+  protected active: Gauge<string>;
   /**
    * @description log metrics
    */

@@ -7,9 +7,9 @@ declare module '@biorate/axios-prometheus' {
   export abstract class AxiosPrometheus extends Axios {
     protected get config(): IConfig;
 
-    protected counter: Counter;
+    protected counter: Counter<string>;
 
-    protected histogram: Histogram;
+    protected histogram: Histogram<string>;
 
     public abstract baseURL: string;
     public abstract url: string;

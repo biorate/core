@@ -83,7 +83,7 @@ User {
   "address": Address {
     "apartment": 74,
     "city": "Moscow",
-    "geo": [
+    "geo": Geo [
       12321,
       32123,
     ],
@@ -108,7 +108,7 @@ Event {
     "address": Address {
       "apartment": 74,
       "city": "Moscow",
-      "geo": [
+      "geo": Geo [
         12321,
         32123,
       ],

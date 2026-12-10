@@ -17,7 +17,12 @@ import { PROP_CONSTRUCTOR } from './constants';
 
 /** @description Replay result shape of a known static method (see {@link STATIC_REPLAY_SHAPE}). */
 export type StaticReplayShape =
-  'chain' | 'single' | 'array' | 'pairInstance' | 'pairCount' | 'wrapper';
+  | 'chain'
+  | 'single'
+  | 'array'
+  | 'pairInstance'
+  | 'pairCount'
+  | 'wrapper';
 
 /**
  * @description Replay result-shape classification for known Sequelize-style statics.

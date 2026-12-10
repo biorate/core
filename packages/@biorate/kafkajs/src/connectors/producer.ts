@@ -76,7 +76,7 @@ export class KafkaJSProducerConnector extends Connector<
     help: 'Kafka producer seconds count',
     labelNames: ['topic', 'status'],
   })
-  protected counter: Counter;
+  protected counter: Counter<string>;
   /**
    * @description Histogram
    */
@@ -86,7 +86,7 @@ export class KafkaJSProducerConnector extends Connector<
     labelNames: ['topic', 'status'],
     buckets: [5, 10, 20, 50, 100, 300, 500, 1000, 2000, 3000, 5000, 10000],
   })
-  protected histogram: Histogram;
+  protected histogram: Histogram<string>;
   /**
    * @description Namespace path for fetching configuration
    */

@@ -37,7 +37,7 @@ export class KafkaJSConsumerConnector extends Connector<
     help: 'Kafka consumer count',
     labelNames: ['topic', 'status', 'group', 'partition'],
   })
-  protected counter: Counter;
+  protected counter: Counter<string>;
   /**
    * @description Histogram
    */
@@ -47,7 +47,7 @@ export class KafkaJSConsumerConnector extends Connector<
     labelNames: ['topic', 'status', 'group', 'partition'],
     buckets: [5, 10, 20, 50, 100, 300, 500, 1000, 2000, 3000, 5000, 10000],
   })
-  protected histogram: Histogram;
+  protected histogram: Histogram<string>;
   /**
    * @description Namespace path for fetching configuration
    */

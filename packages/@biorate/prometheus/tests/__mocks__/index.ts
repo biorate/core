@@ -20,11 +20,11 @@ export class Root extends Core() {
   @inject(Types.Config) public config: IConfig;
   @inject(Types.Prometheus) public prometheus: IPrometheus;
 
-  @counter({ name: 'counter', help: 'counter' }) public counter: Counter;
-  @gauge({ name: 'gauge', help: 'gauge' }) public gauge: Gauge;
-  @summary({ name: 'summary', help: 'summary' }) public summary: Summary;
+  @counter({ name: 'counter', help: 'counter' }) public counter: Counter<string>;
+  @gauge({ name: 'gauge', help: 'gauge' }) public gauge: Gauge<string>;
+  @summary({ name: 'summary', help: 'summary' }) public summary: Summary<string>;
   @histogram({ name: 'histogram', help: 'histogram' })
-  public histogram: Histogram;
+  public histogram: Histogram<string>;
 }
 container.bind(Types.Config).to(Config).inSingletonScope();
 container.bind(Types.Prometheus).to(Prometheus).inSingletonScope();

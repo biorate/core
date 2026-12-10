@@ -21,7 +21,7 @@ export class RequestCountMiddleware implements NestMiddleware {
     help: 'Http server requests count',
     labelNames: ['method', 'uri', 'status'],
   })
-  private counter: Counter;
+  private counter: Counter<string>;
 
   public use(req: Request, res: Response, next: NextFunction) {
     onHeaders(res, () => {

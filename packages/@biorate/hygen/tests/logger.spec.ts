@@ -1,4 +1,8 @@
+import chalk from 'chalk';
 import Logger from '../src/logger';
+
+// make color output deterministic regardless of the environment's TTY/color level
+chalk.level = 0;
 
 describe('logger', () => {
   it('colorful prints the message as-is (no [object Function] prefix)', () => {
