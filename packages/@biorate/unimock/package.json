@@ -67,31 +67,30 @@
   "author": "llevkin",
   "license": "MIT",
   "devDependencies": {
-    "@biorate/clickhouse": "^2.4.5",
-    "@biorate/config": "^3.2.5",
-    "@biorate/ioredis": "^2.3.2",
-    "@biorate/mongodb": "^2.1.5",
-    "@biorate/mssql": "^2.1.5",
-    "@biorate/opensearch": "^2.1.5",
-    "@biorate/pg": "^2.1.5",
-    "@biorate/prometheus": "^3.1.5",
-    "@biorate/proxy": "^2.2.2",
-    "@biorate/proxy-prometheus": "^2.1.10",
-    "@biorate/rdkafka": "^2.3.5",
-    "@biorate/redis": "^2.1.5",
-    "@biorate/schema-registry": "^3.1.16",
-    "@biorate/tools": "^3.1.4",
-    "@confluentinc/kafka-javascript": "latest",
-    "@types/lodash-es": "^4.17.12"
+    "@biorate/clickhouse": "2.4.5",
+    "@biorate/config": "3.2.5",
+    "@biorate/ioredis": "2.3.2",
+    "@biorate/mongodb": "2.1.5",
+    "@biorate/mssql": "2.1.5",
+    "@biorate/opensearch": "2.1.5",
+    "@biorate/pg": "2.1.5",
+    "@biorate/prometheus": "3.1.5",
+    "@biorate/proxy": "2.2.2",
+    "@biorate/proxy-prometheus": "2.1.10",
+    "@biorate/rdkafka": "2.3.5",
+    "@biorate/redis": "2.1.5",
+    "@biorate/schema-registry": "3.1.16",
+    "@biorate/tools": "3.1.4",
+    "@confluentinc/kafka-javascript": "latest"
   },
   "peerDependencies": {
     "lodash-es": ">=4.18.1"
   },
   "dependencies": {
-    "@biorate/errors": "^3.1.3",
-    "@biorate/inversion": "^3.1.5",
-    "@biorate/lifecycled": "^3.2.5",
-    "@biorate/sequelize": "^2.3.3"
+    "@biorate/errors": "3.1.3",
+    "@biorate/inversion": "3.1.5",
+    "@biorate/lifecycled": "3.2.5",
+    "@biorate/sequelize": "2.3.3"
   },
   "gitHead": "58e33c5c146be2ade7957d96f1bc61eb801217e2"
 }

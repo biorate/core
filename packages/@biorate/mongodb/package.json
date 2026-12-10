@@ -55,8 +55,8 @@
     "@biorate/errors": "workspace:*",
     "@biorate/inversion": "workspace:*",
     "@biorate/tools": "workspace:*",
-    "@typegoose/typegoose": "^11.0.2",
-    "mongodb": "^5.9.1",
-    "mongoose": "^7.0.4"
+    "@typegoose/typegoose": "11.0.2",
+    "mongodb": "5.9.1",
+    "mongoose": "7.0.4"
   }
 }

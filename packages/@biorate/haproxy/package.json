@@ -54,6 +54,6 @@
     "@biorate/errors": "workspace:*",
     "@biorate/inversion": "workspace:*",
     "@biorate/tools": "workspace:*",
-    "haproxy": "^0.3.0"
+    "haproxy": "0.3.0"
   }
 }

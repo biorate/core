@@ -57,12 +57,12 @@
     "@biorate/errors": "workspace:*",
     "@biorate/inversion": "workspace:*",
     "@biorate/tools": "workspace:*",
-    "pg": "^8.8.0",
-    "pg-cursor": "^2.7.4",
-    "pg-query-stream": "^4.2.4"
+    "pg": "8.8.0",
+    "pg-cursor": "2.7.4",
+    "pg-query-stream": "4.2.4"
   },
   "devDependencies": {
-    "@types/pg": "^8.6.5",
-    "@types/pg-cursor": "^2.7.0"
+    "@types/pg": "8.6.5",
+    "@types/pg-cursor": "2.7.0"
   }
 }

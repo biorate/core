@@ -55,9 +55,9 @@
     "@biorate/errors": "workspace:*",
     "@biorate/inversion": "workspace:*",
     "@biorate/tools": "workspace:*",
-    "mssql": "^9.0.1"
+    "mssql": "9.0.1"
   },
   "devDependencies": {
-    "@types/mssql": "^8.1.1"
+    "@types/mssql": "8.1.1"
   }
 }

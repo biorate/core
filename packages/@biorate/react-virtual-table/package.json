@@ -48,15 +48,15 @@
   "author": "llevkin",
   "license": "MIT",
   "peerDependencies": {
-    "react": "^17.0.2"
+    "react": "17.0.2"
   },
   "devDependencies": {
     "@biorate/collection": "workspace:*",
-    "@types/react": "^16.8.0",
-    "mobx": "^5.15.7",
-    "mobx-react": "^6.3.1",
-    "react": "^16.8.0",
-    "react-dom": "^16.8.0"
+    "@types/react": "16.8.0",
+    "mobx": "5.15.7",
+    "mobx-react": "6.3.1",
+    "react": "16.8.0",
+    "react-dom": "16.8.0"
   },
   "gitHead": "366894dafd47b9613acde338a5615ee547f729a8"
 }

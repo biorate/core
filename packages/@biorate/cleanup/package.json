@@ -51,10 +51,10 @@
   "license": "MIT",
   "dependencies": {
     "@biorate/errors": "workspace:*",
-    "glob": "^13.0.0",
+    "glob": "13.0.0",
     "minimist": "1.2.8"
   },
   "devDependencies": {
-    "@types/minimist": "^1.2.5"
+    "@types/minimist": "1.2.5"
   }
 }
