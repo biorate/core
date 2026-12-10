@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.5.3](https://github.com/biorate/core/compare/%40biorate%2Fopentelemetry%402.5.2...%40biorate%2Fopentelemetry%402.5.3) (2026-12-10)
+
+**Note:** Version bump only for package @biorate/opentelemetry
+
 ## [2.5.2](https://github.com/biorate/core/compare/%40biorate%2Fopentelemetry%402.5.1...%40biorate%2Fopentelemetry%402.5.2) (2026-12-10)
 
 **Note:** Version bump only for package @biorate/opentelemetry

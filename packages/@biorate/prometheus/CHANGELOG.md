@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [3.1.7](https://github.com/biorate/core/compare/%40biorate%2Fprometheus%403.1.6...%40biorate%2Fprometheus%403.1.7) (2026-12-10)
+
+### Bug Fixes
+
+- **deps:** pin dependencies to actually resolved lockfile versions ([efeb79f](https://github.com/biorate/core/commit/efeb79f88f44df9decf6362200de3754b4610141))
+- **types:** explicit prom-client generic type args; repair stale snapshots, prettier and flaky color test ([fe52eba](https://github.com/biorate/core/commit/fe52ebaedff4e42a22a3e737ad803cd5ca6cefc1))
+
 ## [3.1.6](https://github.com/biorate/core/compare/%40biorate%2Fprometheus%403.1.5...%40biorate%2Fprometheus%403.1.6) (2026-12-10)
 
 **Note:** Version bump only for package @biorate/prometheus

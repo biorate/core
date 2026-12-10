@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.5.4](https://github.com/biorate/core/compare/%40biorate%2Faxios-prometheus%402.5.3...%40biorate%2Faxios-prometheus%402.5.4) (2026-12-10)
+
+**Note:** Version bump only for package @biorate/axios-prometheus
+
 ## [2.5.3](https://github.com/biorate/core/compare/%40biorate%2Faxios-prometheus%402.5.2...%40biorate%2Faxios-prometheus%402.5.3) (2026-12-10)
 
 ### Bug Fixes

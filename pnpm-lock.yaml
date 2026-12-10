@@ -995,10 +995,10 @@ importers:
   packages/@biorate/masquerade:
     dependencies:
       '@biorate/config':
-        specifier: ^3.2.6
+        specifier: ^3.2.7
         version: link:../config
       '@biorate/inversion':
-        specifier: ^3.1.6
+        specifier: ^3.1.7
         version: link:../inversion
       '@biorate/tools':
         specifier: 3.1.4
@@ -1013,58 +1013,58 @@ importers:
   packages/@biorate/migrations:
     dependencies:
       '@biorate/amqp':
-        specifier: ^2.1.6
+        specifier: ^2.1.7
         version: link:../amqp
       '@biorate/clickhouse':
-        specifier: ^2.4.6
+        specifier: ^2.4.7
         version: link:../clickhouse
       '@biorate/config':
-        specifier: ^3.2.6
+        specifier: ^3.2.7
         version: link:../config
       '@biorate/config-loader':
-        specifier: ^2.1.7
+        specifier: ^2.1.8
         version: link:../config-loader
       '@biorate/config-loader-env':
-        specifier: ^2.1.7
+        specifier: ^2.1.8
         version: link:../config-loader-env
       '@biorate/config-loader-fs':
-        specifier: ^2.1.7
+        specifier: ^2.1.8
         version: link:../config-loader-fs
       '@biorate/config-loader-vault':
-        specifier: ^2.1.7
+        specifier: ^2.1.8
         version: link:../config-loader-vault
       '@biorate/connector':
-        specifier: ^3.1.6
+        specifier: ^3.1.7
         version: link:../connector
       '@biorate/errors':
         specifier: 3.1.3
         version: link:../errors
       '@biorate/inversion':
-        specifier: ^3.1.6
+        specifier: ^3.1.7
         version: link:../inversion
       '@biorate/kafkajs':
-        specifier: ^2.2.7
+        specifier: ^2.2.8
         version: link:../kafkajs
       '@biorate/minio':
-        specifier: ^2.1.6
+        specifier: ^2.1.7
         version: link:../minio
       '@biorate/mongodb':
-        specifier: ^2.1.6
+        specifier: ^2.1.7
         version: link:../mongodb
       '@biorate/proxy':
-        specifier: ^2.2.3
+        specifier: ^2.2.4
         version: link:../proxy
       '@biorate/schema-registry':
-        specifier: ^3.1.18
+        specifier: ^3.1.19
         version: link:../schema-registry
       '@biorate/sequelize':
-        specifier: ^2.3.4
+        specifier: ^2.3.5
         version: link:../sequelize
       '@biorate/tools':
         specifier: 3.1.4
         version: link:../tools
       '@biorate/vault':
-        specifier: ^2.2.6
+        specifier: ^2.2.7
         version: link:../vault
 
   packages/@biorate/minio:
@@ -1290,7 +1290,7 @@ importers:
         specifier: 3.1.3
         version: link:../errors
       '@biorate/masquerade':
-        specifier: ^2.2.6
+        specifier: ^2.2.7
         version: link:../masquerade
       '@opentelemetry/api':
         specifier: 1.10.0
@@ -1479,19 +1479,19 @@ importers:
   packages/@biorate/rdkafka:
     dependencies:
       '@biorate/config':
-        specifier: ^3.2.6
+        specifier: ^3.2.7
         version: link:../config
       '@biorate/connector':
-        specifier: ^3.1.6
+        specifier: ^3.1.7
         version: link:../connector
       '@biorate/errors':
         specifier: 3.1.3
         version: link:../errors
       '@biorate/inversion':
-        specifier: ^3.1.6
+        specifier: ^3.1.7
         version: link:../inversion
       '@biorate/prometheus':
-        specifier: ^3.1.6
+        specifier: ^3.1.7
         version: link:../prometheus
       '@biorate/tools':
         specifier: 3.1.4
@@ -1560,19 +1560,19 @@ importers:
   packages/@biorate/schema-registry:
     dependencies:
       '@biorate/axios-prometheus':
-        specifier: ^2.5.3
+        specifier: ^2.5.4
         version: link:../axios-prometheus
       '@biorate/config':
-        specifier: ^3.2.6
+        specifier: ^3.2.7
         version: link:../config
       '@biorate/connector':
-        specifier: ^3.1.6
+        specifier: ^3.1.7
         version: link:../connector
       '@biorate/errors':
         specifier: 3.1.3
         version: link:../errors
       '@biorate/inversion':
-        specifier: ^3.1.6
+        specifier: ^3.1.7
         version: link:../inversion
       avsc:
         specifier: 5.7.9
@@ -1629,56 +1629,56 @@ importers:
         specifier: 3.1.3
         version: link:../errors
       '@biorate/inversion':
-        specifier: ^3.1.6
+        specifier: ^3.1.7
         version: link:../inversion
       '@biorate/lifecycled':
-        specifier: ^3.2.6
+        specifier: ^3.2.7
         version: link:../lifecycled
       '@biorate/sequelize':
-        specifier: ^2.3.4
+        specifier: ^2.3.5
         version: link:../sequelize
       lodash-es:
         specifier: '>=4.18.1'
         version: 4.18.1
     devDependencies:
       '@biorate/clickhouse':
-        specifier: ^2.4.6
+        specifier: ^2.4.7
         version: link:../clickhouse
       '@biorate/config':
-        specifier: ^3.2.6
+        specifier: ^3.2.7
         version: link:../config
       '@biorate/ioredis':
-        specifier: ^2.3.3
+        specifier: ^2.3.4
         version: link:../ioredis
       '@biorate/mongodb':
-        specifier: ^2.1.6
+        specifier: ^2.1.7
         version: link:../mongodb
       '@biorate/mssql':
-        specifier: ^2.1.6
+        specifier: ^2.1.7
         version: link:../mssql
       '@biorate/opensearch':
-        specifier: ^2.1.6
+        specifier: ^2.1.7
         version: link:../opensearch
       '@biorate/pg':
-        specifier: ^2.1.6
+        specifier: ^2.1.7
         version: link:../pg
       '@biorate/prometheus':
-        specifier: ^3.1.6
+        specifier: ^3.1.7
         version: link:../prometheus
       '@biorate/proxy':
-        specifier: ^2.2.3
+        specifier: ^2.2.4
         version: link:../proxy
       '@biorate/proxy-prometheus':
-        specifier: ^2.1.12
+        specifier: ^2.1.13
         version: link:../proxy-prometheus
       '@biorate/rdkafka':
-        specifier: ^2.3.7
+        specifier: ^2.3.8
         version: link:../rdkafka
       '@biorate/redis':
-        specifier: ^2.1.6
+        specifier: ^2.1.7
         version: link:../redis
       '@biorate/schema-registry':
-        specifier: ^3.1.18
+        specifier: ^3.1.19
         version: link:../schema-registry
       '@biorate/tools':
         specifier: 3.1.4

@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.3.5](https://github.com/biorate/core/compare/%40biorate%2Fsequelize%402.3.4...%40biorate%2Fsequelize%402.3.5) (2026-12-10)
+
+### Bug Fixes
+
+- **deps:** pin dependencies to actually resolved lockfile versions ([efeb79f](https://github.com/biorate/core/commit/efeb79f88f44df9decf6362200de3754b4610141))
+
 ## [2.3.4](https://github.com/biorate/core/compare/%40biorate%2Fsequelize%402.3.3...%40biorate%2Fsequelize%402.3.4) (2026-12-10)
 
 **Note:** Version bump only for package @biorate/sequelize

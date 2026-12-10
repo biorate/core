@@ -1,6 +1,6 @@
 {
   "name": "@biorate/opensearch",
-  "version": "2.1.6",
+  "version": "2.1.7",
   "description": "OpenSearch OOP static interface",
   "main": "./dist/cjs/index.js",
   "module": "./dist/esm/index.js",
