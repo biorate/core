@@ -56,7 +56,7 @@
     "@biorate/errors": "workspace:*",
     "@biorate/inversion": "workspace:*",
     "@biorate/tools": "workspace:*",
-    "pug": "3.0.2"
+    "pug": "3.0.4"
   },
   "devDependencies": {
     "@types/pug": "2.0.10"

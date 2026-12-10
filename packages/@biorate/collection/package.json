@@ -64,10 +64,10 @@
     "@biorate/errors": "workspace:*",
     "@biorate/symbolic": "workspace:*",
     "@biorate/tools": "workspace:*",
-    "luxon": "1.27.0",
+    "luxon": "1.28.1",
     "mobx": "5.15.7"
   },
   "devDependencies": {
-    "@types/luxon": "1.26.5"
+    "@types/luxon": "1.27.1"
   }
 }

@@ -49,6 +49,6 @@
   "dependencies": {
     "@biorate/config": "workspace:*",
     "@biorate/inversion": "workspace:*",
-    "prom-client": "14.0.1"
+    "prom-client": "14.2.0"
   }
 }
