@@ -2,7 +2,7 @@
 (self.webpackChunkhygen_docs_site = self.webpackChunkhygen_docs_site || []).push([
   [807],
   {
-    1360(e, n, s) {
+    7911(e, n, s) {
       s.r(n),
         s.d(n, {
           assets: () => c,
@@ -15,8 +15,8 @@
       const r = JSON.parse(
         '{"id":"templates","title":"templates","description":"Part of @biorate/hygen \u2014 a fork of jondot/hygen (v6.2.11, MIT), adapted to the @biorate/* monorepo. Rewritten for this fork\'s semantics; see Differences from upstream.","source":"@site/../docs/templates.md","sourceDirName":".","slug":"/templates","permalink":"/core/hygen/docs/templates","draft":false,"unlisted":false,"tags":[],"version":"current","frontMatter":{},"sidebar":"docs","previous":{"title":"generators","permalink":"/core/hygen/docs/generators"},"next":{"title":"glob-batch","permalink":"/core/hygen/docs/glob-batch"}}',
       );
-      var i = s(159),
-        t = s(8758);
+      var i = s(5105),
+        t = s(6260);
       const d = {},
         l = 'Templates',
         c = {},
@@ -923,20 +923,20 @@
                 '\n',
                 (0, i.jsxs)(n.li, {
                   children: [
-                    (0, i.jsxs)(n.strong, {
-                      children: [
-                        'Explicit ',
-                        (0, i.jsx)(n.code, { children: 'to:' }),
-                        ' and glob actions are unaffected',
-                      ],
+                    (0, i.jsx)(n.strong, {
+                      children: 'Mirrored targets and glob-matched paths',
                     }),
                     ' \u2014 ',
-                    (0, i.jsx)(n.code, { children: 'to:' }),
-                    ' (and glob\n',
-                    (0, i.jsx)(n.code, { children: 'destination:' }),
-                    ') are fully EJS-rendered and do not use ',
                     (0, i.jsx)(n.code, { children: '$IDENTIFIER$' }),
-                    ' macros;\nmacros apply only to mirrored targets.',
+                    ' macros resolve in mirrored\ntargets and in glob batch matches (after ',
+                    (0, i.jsx)(n.code, { children: 'base:' }),
+                    '/',
+                    (0, i.jsx)(n.code, { children: 'stripExtensions:' }),
+                    ' shaping and EJS\nrendering). An explicit ',
+                    (0, i.jsx)(n.code, { children: 'to:' }),
+                    ' destination folder itself is fully EJS-rendered and does\nnot use ',
+                    (0, i.jsx)(n.code, { children: '$IDENTIFIER$' }),
+                    ' macros.',
                   ],
                 }),
                 '\n',
@@ -1724,9 +1724,9 @@
         return n ? (0, i.jsx)(n, { ...e, children: (0, i.jsx)(o, { ...e }) }) : o(e);
       }
     },
-    8758(e, n, s) {
+    6260(e, n, s) {
       s.d(n, { R: () => d, x: () => l });
-      var r = s(2503);
+      var r = s(8101);
       const i = {},
         t = r.createContext(i);
       function d(e) {

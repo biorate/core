@@ -2,7 +2,7 @@
 (self.webpackChunkhygen_docs_site = self.webpackChunkhygen_docs_site || []).push([
   [577],
   {
-    9987(e, n, r) {
+    2933(e, n, r) {
       r.r(n),
         r.d(n, {
           assets: () => l,
@@ -15,8 +15,8 @@
       const t = JSON.parse(
         '{"id":"generators","title":"generators","description":"Part of @biorate/hygen \u2014 a fork of jondot/hygen (v6.2.11, MIT), adapted to the @biorate/* monorepo. Rewritten for this fork\'s semantics; see Differences from upstream.","source":"@site/../docs/generators.md","sourceDirName":".","slug":"/generators","permalink":"/core/hygen/docs/generators","draft":false,"unlisted":false,"tags":[],"version":"current","frontMatter":{},"sidebar":"docs","previous":{"title":"prompts","permalink":"/core/hygen/docs/prompts"},"next":{"title":"templates","permalink":"/core/hygen/docs/templates"}}',
       );
-      var s = r(159),
-        a = r(8758);
+      var s = r(5105),
+        a = r(6260);
       const i = {},
         o = 'Generators',
         l = {},
@@ -707,9 +707,9 @@
         return n ? (0, s.jsx)(n, { ...e, children: (0, s.jsx)(d, { ...e }) }) : d(e);
       }
     },
-    8758(e, n, r) {
+    6260(e, n, r) {
       r.d(n, { R: () => i, x: () => o });
-      var t = r(2503);
+      var t = r(8101);
       const s = {},
         a = t.createContext(s);
       function i(e) {

@@ -2,13 +2,13 @@
 (self.webpackChunkhygen_docs_site = self.webpackChunkhygen_docs_site || []).push([
   [583],
   {
-    1010(e, n, t) {
+    3151(e, n, t) {
       t.r(n), t.d(n, { default: () => G });
-      t(2503);
-      var s = t(1953),
-        i = t(4740),
-        r = t(975),
-        a = t(2861),
+      t(8101);
+      var s = t(4363),
+        i = t(3439),
+        r = t(9460),
+        a = t(3842),
         o = [
           {
             name: 'Boosty',
@@ -32,7 +32,7 @@
         v = 'linkRow_IKgP',
         k = 'supportCard_XY4F',
         N = 'note_q9Cc';
-      var w = t(159),
+      var w = t(5105),
         A = 'https://github.com/jondot/hygen',
         _ = [
           {

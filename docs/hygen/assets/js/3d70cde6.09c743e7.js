@@ -2,7 +2,7 @@
 (self.webpackChunkhygen_docs_site = self.webpackChunkhygen_docs_site || []).push([
   [99],
   {
-    492(e, n, r) {
+    8348(e, n, r) {
       r.r(n),
         r.d(n, {
           assets: () => l,
@@ -15,8 +15,8 @@
       const t = JSON.parse(
         '{"id":"faq","title":"faq","description":"Part of @biorate/hygen \u2014 a fork of jondot/hygen (v6.2.11, MIT), adapted to the @biorate/* monorepo. Rewritten for this fork\'s semantics; see Differences from upstream.","source":"@site/../docs/faq.md","sourceDirName":".","slug":"/faq","permalink":"/core/hygen/docs/faq","draft":false,"unlisted":false,"tags":[],"version":"current","frontMatter":{},"sidebar":"docs","previous":{"title":"extensibility","permalink":"/core/hygen/docs/extensibility"},"next":{"title":"packages","permalink":"/core/hygen/docs/packages"}}',
       );
-      var s = r(159),
-        i = r(8758);
+      var s = r(5105),
+        i = r(6260);
       const o = {},
         a = 'FAQ',
         l = {},
@@ -805,9 +805,9 @@
         return n ? (0, s.jsx)(n, { ...e, children: (0, s.jsx)(d, { ...e }) }) : d(e);
       }
     },
-    8758(e, n, r) {
+    6260(e, n, r) {
       r.d(n, { R: () => o, x: () => a });
-      var t = r(2503);
+      var t = r(8101);
       const s = {},
         i = t.createContext(s);
       function o(e) {

@@ -2,7 +2,7 @@
 (self.webpackChunkhygen_docs_site = self.webpackChunkhygen_docs_site || []).push([
   [879],
   {
-    5779(e, n, s) {
+    881(e, n, s) {
       s.r(n),
         s.d(n, {
           assets: () => l,
@@ -15,8 +15,8 @@
       const r = JSON.parse(
         '{"id":"extensibility","title":"extensibility","description":"Part of @biorate/hygen \u2014 a fork of jondot/hygen (v6.2.11, MIT), adapted to the @biorate/* monorepo. Rewritten for this fork\'s semantics; see Differences from upstream.","source":"@site/../docs/extensibility.md","sourceDirName":".","slug":"/extensibility","permalink":"/core/hygen/docs/extensibility","draft":false,"unlisted":false,"tags":[],"version":"current","frontMatter":{},"sidebar":"docs","previous":{"title":"interactive-picker","permalink":"/core/hygen/docs/interactive-picker"},"next":{"title":"faq","permalink":"/core/hygen/docs/faq"}}',
       );
-      var t = s(159),
-        o = s(8758);
+      var t = s(5105),
+        o = s(6260);
       const i = {},
         c = 'Extensibility',
         l = {},
@@ -2023,9 +2023,9 @@
         return n ? (0, t.jsx)(n, { ...e, children: (0, t.jsx)(a, { ...e }) }) : a(e);
       }
     },
-    8758(e, n, s) {
+    6260(e, n, s) {
       s.d(n, { R: () => i, x: () => c });
-      var r = s(2503);
+      var r = s(8101);
       const t = {},
         o = r.createContext(t);
       function i(e) {

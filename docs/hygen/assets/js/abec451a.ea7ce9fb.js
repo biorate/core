@@ -2,7 +2,7 @@
 (self.webpackChunkhygen_docs_site = self.webpackChunkhygen_docs_site || []).push([
   [229],
   {
-    8747(e, n, r) {
+    4958(e, n, r) {
       r.r(n),
         r.d(n, {
           assets: () => l,
@@ -15,8 +15,8 @@
       const s = JSON.parse(
         '{"id":"prompts","title":"prompts","description":"Part of @biorate/hygen \u2014 a fork of jondot/hygen (v6.2.11, MIT), adapted to the @biorate/* monorepo. Rewritten for this fork\'s semantics; see Differences from upstream.","source":"@site/../docs/prompts.md","sourceDirName":".","slug":"/prompts","permalink":"/core/hygen/docs/prompts","draft":false,"unlisted":false,"tags":[],"version":"current","frontMatter":{},"sidebar":"docs","previous":{"title":"quick-start","permalink":"/core/hygen/docs/quick-start"},"next":{"title":"generators","permalink":"/core/hygen/docs/generators"}}',
       );
-      var t = r(159),
-        i = r(8758);
+      var t = r(5105),
+        i = r(6260);
       const o = {},
         a = 'Prompt hooks',
         l = {},
@@ -832,9 +832,9 @@
         return n ? (0, t.jsx)(n, { ...e, children: (0, t.jsx)(c, { ...e }) }) : c(e);
       }
     },
-    8758(e, n, r) {
+    6260(e, n, r) {
       r.d(n, { R: () => o, x: () => a });
-      var s = r(2503);
+      var s = r(8101);
       const t = {},
         i = s.createContext(t);
       function o(e) {
