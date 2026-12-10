@@ -61,7 +61,8 @@ describe('glob: batch file actions (4.1)', () => {
     expect(await exists(dir, 'docs/manual/helper')).toBe(true);
     // nested path preserved below `base`, `.t` stripped
     expect(await exists(dir, 'docs/manual/nested/deep.ts')).toBe(true);
-    // EJS in the file name is rendered against the run locals
+    // EJS in the file name is rendered against the run locals, then `$name$`
+    // path macros resolve the same way as mirrored targets (Windows-safe)
     expect(await exists(dir, 'docs/manual/README-manual')).toBe(true);
     expect((await read(dir, 'docs/manual/nested/deep.ts')).trim()).toBe(
       'deep for manual',
@@ -75,6 +76,36 @@ describe('glob: batch file actions (4.1)', () => {
 
     expect(result.success).toBe(false);
     expect(log.join('\n')).toContain('GlobMirrorConflictError');
+  });
+
+  it('resolves $IDENTIFIER$ macros in glob-expanded folder segments', async () => {
+    const dir = await copyFixture();
+
+    const result = await runner(['gl', 'shape', 'manual'], makeConfig(dir));
+
+    expect(result.success).toBe(true);
+    expect(await exists(dir, 'docs/manual/manual/note')).toBe(true);
+    expect((await read(dir, 'docs/manual/manual/note')).trim()).toBe('note for manual');
+  });
+
+  it('fails when a glob-expanded path has an unresolvable $IDENTIFIER$ macro', async () => {
+    const dir = await copyFixture();
+
+    const result = await runner(['gl', 'badmacro', 'x'], makeConfig(dir));
+
+    expect(result.success).toBe(false);
+    expect(log.join('\n')).toContain('PathMacroResolutionError');
+  });
+
+  it('combines EJS and $IDENTIFIER$ macros in one matched path', async () => {
+    const dir = await copyFixture();
+
+    const result = await runner(['gl', 'mix', 'todo'], makeConfig(dir));
+
+    expect(result.success).toBe(true);
+    // EJS renders `to:` first (`<%= name %>` -> todo), then the macro resolves
+    expect(await exists(dir, 'docs/todo/README-todo')).toBe(true);
+    expect((await read(dir, 'docs/todo/README-todo')).trim()).toBe('readme for todo');
   });
 
   it('expands the glob once per name in a comma name list', async () => {

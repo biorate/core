@@ -327,9 +327,10 @@ Semantics:
 - **Unknown identifiers fail fast** — if an identifier cannot be resolved, the
   run stops with a `PathMacroResolutionError` naming the template file, the
   offending segment and the identifier; no file is written by that action.
-- **Explicit `to:` and glob actions are unaffected** — `to:` (and glob
-  `destination:`) are fully EJS-rendered and do not use `$IDENTIFIER$` macros;
-  macros apply only to mirrored targets.
+- **Mirrored targets and glob-matched paths** — `$IDENTIFIER$` macros resolve in mirrored
+  targets and in glob batch matches (after `base:`/`stripExtensions:` shaping and EJS
+  rendering). An explicit `to:` destination folder itself is fully EJS-rendered and does
+  not use `$IDENTIFIER$` macros.
 
 ## From & shared templates
 

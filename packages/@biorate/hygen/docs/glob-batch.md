@@ -31,6 +31,11 @@ Notes:
 
 - **The glob template itself writes nothing** — it is a specification, not an output file.
 - **EJS renders in both places** — the file name (`README-<%= name %>.t`) and the file content.
+- **`$IDENTIFIER$` macros resolve in matched paths** — after EJS, each segment of a match's
+  relative path resolves `$IDENTIFIER$` macros (e.g. `README-$name$.t` → `README-manual`)
+  with the same semantics as mirroring: scalar per pass, embedded literals allowed, an
+  unknown identifier fails with `PathMacroResolutionError`. Macro-based names are portable
+  across Windows, macOS and Linux — prefer them over EJS tags in file names.
 - **`glob` and `mirror: true` are mutually exclusive** — combining them fails the run with
   `GlobMirrorConflictError`, because mirroring derives the path from the template's own name.
 - **Comma name lists multiply** — `hygen module new a,b` expands the glob once per name.

@@ -7,6 +7,7 @@ import walk from 'ignore-walk';
 import createDebug from 'debug';
 import type { RenderedAction, RunnerConfig } from './types';
 import context from './context';
+import { resolvePathMacros } from './path-macros';
 import {
   GlobMirrorConflictError,
   TemplateConfigError,
@@ -240,9 +241,11 @@ const expandItem = async (
  * matched source file. Matches are resolved relative to the template's own
  * directory, then the `base:` prefix is stripped and any `stripExtensions:`
  * suffix removed from each relative path; the resulting path is rendered with
- * EJS and joined with the rendered destination folder (`to:`/`destination:`,
- * treated as a directory). Each matched file's content is rendered with EJS
- * using the run locals. The `to`/`destination` join stays relative so the add
+ * EJS and then resolved through `$IDENTIFIER$` path macros (same semantics and
+ * error behavior as mirroring), and joined with the rendered destination
+ * folder (`to:`/`destination:`, treated as a directory). Each matched file's
+ * content is rendered with EJS using the run locals. The `to`/`destination`
+ * join stays relative so the add
  * operation resolves it against `cwd` exactly as a plain `to:` target.
  * */
 const expandGlob = async (
@@ -301,7 +304,12 @@ const expandGlob = async (
         break;
       }
     }
-    const renderedRel = renderTemplate(rel, args, config, file);
+    const renderedRel = resolvePathMacros(
+      renderTemplate(rel, args, config, file),
+      args,
+      config as RunnerConfig,
+      match,
+    );
     const outAttributes: Record<string, unknown> = {
       to: path.join(destFolder, renderedRel),
     };
