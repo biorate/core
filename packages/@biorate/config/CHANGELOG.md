@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [3.2.6](https://github.com/biorate/core/compare/%40biorate%2Fconfig%403.2.5...%40biorate%2Fconfig%403.2.6) (2026-12-10)
+
+**Note:** Version bump only for package @biorate/config
+
 ## [3.2.5](https://github.com/biorate/core/compare/%40biorate%2Fconfig%403.2.4...%40biorate%2Fconfig%403.2.5) (2026-11-15)
 
 **Note:** Version bump only for package @biorate/config

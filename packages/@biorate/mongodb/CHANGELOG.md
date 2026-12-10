@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.1.6](https://github.com/biorate/core/compare/%40biorate%2Fmongodb%402.1.5...%40biorate%2Fmongodb%402.1.6) (2026-12-10)
+
+**Note:** Version bump only for package @biorate/mongodb
+
 ## [2.1.5](https://github.com/biorate/core/compare/%40biorate%2Fmongodb%402.1.4...%40biorate%2Fmongodb%402.1.5) (2026-11-15)
 
 **Note:** Version bump only for package @biorate/mongodb

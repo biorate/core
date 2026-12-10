@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.11.0](https://github.com/biorate/core/compare/%40biorate%2Fhygen%400.10.1...%40biorate%2Fhygen%400.11.0) (2026-12-10)
+
+### Features
+
+- **hygen:** resolve $IDENTIFIER$ path macros in glob batches ([3e318fb](https://github.com/biorate/core/commit/3e318fb9022063e5217961d24aa84fe413e30274))
+
 ## [0.10.1](https://github.com/biorate/core/compare/%40biorate%2Fhygen%400.10.0...%40biorate%2Fhygen%400.10.1) (2026-11-20)
 
 ### Bug Fixes

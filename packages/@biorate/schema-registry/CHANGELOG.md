@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [3.1.17](https://github.com/biorate/core/compare/%40biorate%2Fschema-registry%403.1.16...%40biorate%2Fschema-registry%403.1.17) (2026-12-10)
+
+**Note:** Version bump only for package @biorate/schema-registry
+
 ## [3.1.16](https://github.com/biorate/core/compare/%40biorate%2Fschema-registry%403.1.15...%40biorate%2Fschema-registry%403.1.16) (2026-11-15)
 
 **Note:** Version bump only for package @biorate/schema-registry

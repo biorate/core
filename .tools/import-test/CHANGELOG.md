@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.1.56](https://github.com/biorate/core/compare/%40biorate-tools%2Fimport-test%401.1.55...%40biorate-tools%2Fimport-test%401.1.56) (2026-12-10)
+
+**Note:** Version bump only for package @biorate-tools/import-test
+
 ## [1.1.55](https://github.com/biorate/core/compare/%40biorate-tools%2Fimport-test%401.1.54...%40biorate-tools%2Fimport-test%401.1.55) (2026-12-03)
 
 **Note:** Version bump only for package @biorate-tools/import-test
