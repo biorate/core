@@ -83,8 +83,6 @@ container.get<IConfig>(Types.Config).merge({
       name: 'mongodb',
       host: 'mongodb://localhost:27017/',
       options: {
-        useNewUrlParser: true,
-        useUnifiedTopology: true,
         dbName: 'test',
       },
     },

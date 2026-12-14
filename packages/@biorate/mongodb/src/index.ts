@@ -10,6 +10,7 @@ export * from './errors';
 export * from './interfaces';
 export * from '@typegoose/typegoose';
 export * from 'mongodb';
+export { IndexOptions, SearchIndexDescription } from 'mongodb';
 
 /**
  * @description Mongodb ORM connector based on mongoose and typegoose
@@ -67,8 +68,6 @@ export * from 'mongodb';
  *       name: 'connection',
  *       host: 'mongodb://localhost:27017/',
  *       options: {
- *         useNewUrlParser: true,
- *         useUnifiedTopology: true,
  *         dbName: 'test',
  *       },
  *     },
