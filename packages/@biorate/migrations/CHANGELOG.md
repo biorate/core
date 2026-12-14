@@ -3,6 +3,19 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.0.0](https://github.com/biorate/core/compare/%40biorate%2Fmigrations%402.2.24...%40biorate%2Fmigrations%403.0.0) (2026-12-14)
+
+### Bug Fixes
+
+- **mongodb:** upgrade stack to close CVE-2026-126837 (QG critical) ([7fb8ef3](https://github.com/biorate/core/commit/7fb8ef32d03d56928bc88d804f28591ed844dcee))
+
+### BREAKING CHANGES
+
+- **mongodb:** public re-exports of mongodb and @typegoose/typegoose
+  now reflect driver v7 / typegoose v13 type surface (callback-style
+  types removed upstream); next lerna version must bump
+  @biorate/mongodb to a new major.
+
 ## [2.2.24](https://github.com/biorate/core/compare/%40biorate%2Fmigrations%402.2.23...%40biorate%2Fmigrations%402.2.24) (2026-12-10)
 
 **Note:** Version bump only for package @biorate/migrations

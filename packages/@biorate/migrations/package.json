@@ -1,6 +1,6 @@
 {
   "name": "@biorate/migrations",
-  "version": "2.2.24",
+  "version": "3.0.0",
   "description": "Migrations tools",
   "main": "./dist/cjs/index.js",
   "module": "./dist/esm/index.js",
@@ -61,7 +61,7 @@
     "@biorate/inversion": "^3.1.7",
     "@biorate/kafkajs": "^2.2.8",
     "@biorate/minio": "^2.1.7",
-    "@biorate/mongodb": "^2.1.7",
+    "@biorate/mongodb": "^3.0.0",
     "@biorate/proxy": "^2.2.4",
     "@biorate/schema-registry": "^3.1.20",
     "@biorate/sequelize": "^2.3.5",

@@ -1,6 +1,6 @@
 {
   "name": "@biorate/unimock",
-  "version": "1.18.4",
+  "version": "1.18.5",
   "description": "Snapshot-based proxy mocking for connectors and services",
   "main": "./dist/cjs/index.js",
   "module": "./dist/esm/index.js",
@@ -70,7 +70,7 @@
     "@biorate/clickhouse": "^2.4.7",
     "@biorate/config": "^3.2.7",
     "@biorate/ioredis": "^2.3.4",
-    "@biorate/mongodb": "^2.1.7",
+    "@biorate/mongodb": "^3.0.0",
     "@biorate/mssql": "^2.1.7",
     "@biorate/opensearch": "^2.1.7",
     "@biorate/pg": "^2.1.7",
